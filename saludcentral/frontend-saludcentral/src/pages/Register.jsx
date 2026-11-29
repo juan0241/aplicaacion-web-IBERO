@@ -1,5 +1,6 @@
+import AuthShell from '../components/AuthShell';
 import { useState } from 'react';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Alert, Field } from '../components/ui';
 import { SPECIALTIES } from '../data/epsCatalog';
@@ -68,17 +69,7 @@ export default function Register() {
   };
 
   return (
-    <div className="auth-page">
-      <section className="auth-hero">
-        <span className="brand brand-lg">
-          <span className="brand-mark" aria-hidden="true">+</span> SaludCentral
-        </span>
-        <h1>Crea tu cuenta</h1>
-        <p>Regístrate como paciente para gestionar tus citas, o como médico para emitir órdenes.</p>
-      </section>
-
-      <section className="auth-card card">
-        <h2>Registro</h2>
+    <AuthShell register>
         <form onSubmit={handleSubmit} noValidate className="form-grid">
           <Field label="Tipo de cuenta" htmlFor="role">
             <div className="segmented" role="radiogroup" id="role">
@@ -122,10 +113,6 @@ export default function Register() {
             {submitting ? 'Creando cuenta…' : 'Crear cuenta'}
           </button>
         </form>
-        <p className="auth-switch">
-          ¿Ya tienes cuenta? <Link to="/login">Ingresa</Link>
-        </p>
-      </section>
-    </div>
+    </AuthShell>
   );
 }
