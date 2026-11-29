@@ -9,6 +9,7 @@ import Appointments from './pages/Appointments';
 import Agenda from './pages/Agenda';
 import Orders from './pages/Orders';
 import NewOrder from './pages/NewOrder';
+import Profile from './pages/Profile';
 import NotFound from './pages/NotFound';
 import { useAuth } from './context/AuthContext';
 
@@ -31,6 +32,7 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/inicio" element={<Dashboard />} />
+          <Route path="/perfil" element={<Profile />} />
           <Route path="/ordenes" element={<Orders />} />
 
           <Route element={<ProtectedRoute roles={['PACIENTE']} />}>

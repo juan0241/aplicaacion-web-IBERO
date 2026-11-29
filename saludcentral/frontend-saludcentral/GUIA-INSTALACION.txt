@@ -1,0 +1,145 @@
+SALUDCENTRAL — FRONTEND ADAPTADO CON EL DISEÑO DE HORIZONS
+
+Entrega: 29 de noviembre de 2026.
+Base: juan0241/aplicaacion-web-IBERO
+Commit revisado: 1481d52bb37ba062348970b357d84089cfc6a61f
+
+QUÉ INCLUYE
+Una carpeta frontend-saludcentral completa para sustituir únicamente
+saludcentral/frontend-saludcentral dentro de una copia del repositorio.
+No incluye microservicio-salud y no modifica ningún archivo del backend.
+
+Se conservaron los servicios Axios, AuthContext y contratos de la API Java.
+Se adaptaron la portada, el ingreso, el registro, el menú lateral y los estilos
+para EPS, panel, citas, agenda y órdenes. Se añadió Mi información usando
+los datos de sesión. El diseño usa fuentes del sistema e iconos SVG locales.
+
+El ZIP de Horizons utilizaba PocketBase. Esta entrega NO depende de PocketBase,
+ni de Horizons, ni de un servidor Node para producción: es un frontend React/Vite
+que genera archivos estáticos. No se importaron sus credenciales ni su .env.
+
+La autenticación conserva el ingreso académico por documento. No se agregó
+contraseña ni recuperación de contraseña porque la API Java original no las ofrece.
+La EPS se conserva en la sesión del navegador, como en el frontend original.
+
+PASO A PASO PARA ACTUALIZAR EL REPOSITORIO
+
+1. Si no tienes una copia local, abre una terminal en una carpeta de trabajo:
+
+   git clone https://github.com/juan0241/aplicaacion-web-IBERO.git
+   cd aplicaacion-web-IBERO
+
+   Si ya tienes una copia, guarda primero tus cambios pendientes y actualiza
+   la rama que utiliza tu equipo. Esta entrega corresponde al commit indicado;
+   si el equipo cambió el frontend después, revisa esas diferencias antes de reemplazar.
+
+2. Crea una rama desde la copia actualizada:
+
+   git switch -c codex/frontend-horizons
+
+3. Descomprime la entrega FUERA del repositorio.
+   Conserva una copia de tu frontend anterior fuera del repositorio.
+   Reemplaza SOLO saludcentral/frontend-saludcentral por la carpeta
+   frontend-saludcentral incluida aquí. Evita crear una carpeta anidada adicional.
+   No reemplaces saludcentral, microservicio-salud ni .git.
+
+4. Usa Node.js 24 con npm. Abre la terminal en el frontend:
+
+   cd saludcentral/frontend-saludcentral
+   npm ci
+
+   Se incluye package-lock.json para reproducir las dependencias comprobadas.
+   Vite y React Router fueron actualizados; no utilices Node.js 18 del README antiguo.
+   Esta entrega fue verificada con Node.js 24.22.3.
+
+5. Configura la API. En PowerShell:
+
+   Copy-Item .env.example .env
+
+   Para el backend local deja:
+   VITE_API_URL=http://localhost:8080/api
+
+   Para el backend publicado, reemplaza el valor con su URL HTTPS real:
+   VITE_API_URL=https://TU-BACKEND/api
+
+   Es una dirección pública de API, no una contraseña.
+   NO añadas claves de MySQL ni credenciales al frontend.
+   .env está excluido de Git. .env.example sí se incluye en el repositorio.
+
+6. Con Java y MySQL funcionando, prueba:
+
+   npm run dev
+
+   Abre http://localhost:5173. Registra un médico y un paciente ficticios.
+   Selecciona EPS, crea/cancela una cita, entra como médico y emite una orden.
+   Vuelve como paciente y verifica la orden. Comprueba también Mi información.
+
+   Si la API está en otro dominio, su configuración CORS debe permitir el origen
+   del frontend. El backend original ya admite CORS_ORIGINS como variable de
+   entorno: esto puede configurarse en su alojamiento sin cambiar sus archivos.
+   Ejemplo de valor: https://tu-frontend.example
+   No incluye /api ni barra final. Para desarrollo: http://localhost:5173
+
+7. Genera la versión de producción:
+
+   npm run build
+
+   Debe crearse dist. VITE_API_URL se incorpora DURANTE esta compilación:
+   si cambias la URL, compila de nuevo. Para revisar el resultado local:
+
+   npm run preview
+
+   Un error de conexión puede significar que Java/MySQL no están activos,
+   la URL de API es incorrecta, no hay HTTPS o CORS no permite el origen.
+
+8. Vuelve a la raíz del repositorio:
+
+   cd ../..
+   git status --short
+   git diff -- saludcentral/microservicio-salud
+
+   El segundo comando no debe mostrar cambios.
+   Agrega SOLO el frontend:
+
+   git add saludcentral/frontend-saludcentral
+   git diff --cached --name-only
+
+   Todos los archivos preparados deben comenzar por
+   saludcentral/frontend-saludcentral/ y ninguno debe ser .env.
+
+   git commit -m "Adapta diseño de Horizons al frontend Java existente"
+   git push -u origin codex/frontend-horizons
+
+   Se necesitan permisos de escritura en el repositorio para subir la rama.
+   En GitHub, abre una Pull request hacia la rama de tu equipo y revisa Files changed.
+
+PUBLICAR DESPUÉS EN HOSTINGER
+
+Este paquete es CÓDIGO FUENTE para Git, no una entrega ya conectada a tu servidor.
+Para el hosting estático, configura primero la URL real de la API y ejecuta
+npm run build. Respalda el sitio anterior y sube el CONTENIDO de dist a public_html.
+No subas src, node_modules, .env ni la carpeta de backend a public_html.
+
+public/.htaccess se copia a dist y contempla recargar rutas de React cuando la
+aplicación se sirve en la raíz del dominio con Apache/LiteSpeed y reescritura activa.
+Se conservaron _redirects y vercel.json para sus respectivos proveedores.
+Si la aplicación se aloja en una subcarpeta, hay que adaptar base, BrowserRouter
+(basename) y reescrituras; esta entrega está preparada para la raíz del dominio.
+
+VERIFICACIÓN REALIZADA
+- Compilación de producción correcta con Vite 8.4.0.
+- Pruebas en Edge con API SIMULADA compatible con los contratos Java revisados.
+- Registro, validación del ingreso, ingreso, selección EPS, creación y cancelación
+  de citas, búsqueda de paciente, emisión/consulta/filtro de órdenes, agenda,
+  perfil, sesión persistida, cierre de sesión y rutas protegidas.
+- Revisión visual de escritorio y móvil; sin errores JavaScript en los flujos probados.
+- npm audit: 0 vulnerabilidades reportadas al preparar esta entrega.
+- Git confirma que backend, src/api y src/context permanecen sin cambios.
+
+LÍMITE DE LA VERIFICACIÓN
+No se ejecutaron Java y MySQL ni se probó tu servidor de Hostinger.
+Falta configurar la URL real de API y comprobar extremo a extremo ese entorno.
+Las capturas usan datos ficticios de la API de prueba; estos datos y la simulación
+NO están incluidos en el código del frontend ni se activan en producción.
+
+Los cambios y pruebas no han sido subidos a GitHub ni publicados en Hostinger.

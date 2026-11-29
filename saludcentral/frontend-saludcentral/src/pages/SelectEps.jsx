@@ -1,3 +1,4 @@
+import { Footer, Masthead } from '../components/Brand';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -20,15 +21,8 @@ export default function SelectEps() {
   };
 
   return (
-    <div className="eps-page">
-      <div className="eps-header">
-        <span className="brand">
-          <span className="brand-mark" aria-hidden="true">+</span> SaludCentral
-        </span>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={logout}>
-          Salir
-        </button>
-      </div>
+    <div className="site eps-page">
+      <Masthead><button type="button" className="btn btn-ghost btn-sm" onClick={logout}>Salir</button></Masthead>
 
       <div className="eps-container">
         <h1>Hola, {user.fullName.split(' ')[0]}</h1>
@@ -51,7 +45,7 @@ export default function SelectEps() {
               role="radio"
               aria-checked={selectedId === e.id}
               className={`eps-card ${selectedId === e.id ? 'selected' : ''}`}
-              onClick={() => setSelectedId(e.id)}
+              onClick={() => { setSelectedId(e.id); if (!e.regimes.includes(regime)) setRegime(e.regimes[0]); }}
             >
               <span className="eps-initials" aria-hidden="true">
                 {e.name.replace(/^EPS\s/, '').slice(0, 2).toUpperCase()}

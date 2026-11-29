@@ -1,3 +1,4 @@
+import AuthShell from '../components/AuthShell';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -34,18 +35,7 @@ export default function Login() {
   };
 
   return (
-    <div className="auth-page">
-      <section className="auth-hero">
-        <span className="brand brand-lg">
-          <span className="brand-mark" aria-hidden="true">+</span> SaludCentral
-        </span>
-        <h1>Tus trámites de salud, en un solo lugar.</h1>
-        <p>Agenda y cancela citas médicas y consulta tus órdenes sin saltar entre plataformas.</p>
-      </section>
-
-      <section className="auth-card card">
-        <h2>Ingresar</h2>
-        <p className="muted">Ingresa con tu número de documento.</p>
+    <AuthShell>
         <form onSubmit={handleSubmit} noValidate>
           <Field label="Número de documento" htmlFor="doc">
             <input
@@ -61,7 +51,7 @@ export default function Login() {
               autoFocus
             />
           </Field>
-          <Alert>
+          {error && <Alert>
             {error}
             {notFound && (
               <>
@@ -71,18 +61,11 @@ export default function Login() {
                 </Link>
               </>
             )}
-          </Alert>
+          </Alert>}
           <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
             {submitting ? 'Ingresando…' : 'Ingresar'}
           </button>
         </form>
-        <p className="auth-switch">
-          ¿No tienes cuenta? <Link to="/registro">Regístrate</Link>
-        </p>
-        <p className="demo-note">
-          Versión de demostración: el ingreso usa solo el documento porque el back-end aún no maneja contraseñas.
-        </p>
-      </section>
-    </div>
+    </AuthShell>
   );
 }
